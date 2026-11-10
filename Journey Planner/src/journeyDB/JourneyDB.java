@@ -64,11 +64,12 @@ public interface JourneyDB extends Serializable {
      * @param minTime The earliest time acceptable for departure.
      * @param maxTime The latest time acceptable for departure.
      * @return The journey that goes from stationOrigin between the specified times to stationDestination in the
-     * least amount of stops.
+     * least amount of stops and the amount of stops itself.
      */
     Object[] findJourneyMinStops(String stationOrigin, String stationDestination, LocalTime minTime, LocalTime maxTime)
     throws StationInvalidException, TimeInvalidException, TimeIntervalInvalidException,
             IncorrectOrderException;
+
     /**
      * Method for getting the city database's iterator.
      * @return The city database's iterator.
@@ -76,4 +77,7 @@ public interface JourneyDB extends Serializable {
      *
      */
     Iterator<Journey> journeyIterator() throws NoSavedJourneysException;
+    Stop getStop(String id);
+    void addStop(String id);
+    boolean hasLoaded();
 }

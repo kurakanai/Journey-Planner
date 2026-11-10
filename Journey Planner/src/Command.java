@@ -6,13 +6,20 @@
  *
  */
 public enum Command implements CommandInterface {
-    ADD_JOURNEY("addJourney", "Inserts a new journey into the transportation network."),
-    REM_JOURNEY("removeJourney", "Removes the given journey from the transportation network."),
-    FIND_JOURNEY("findJourney", "Finds the earliest journey that allows a passenger to travel from one station to another."),
-    FIND_JOURNEY_MIN_STOPS("findJourneyMinStops", "Finds the direct journey with the minimum number of stops."),
-    MIN_TRANSFERS("minTransfers", "Determines the minimum number of transfers required to travel between two stations."),
-    HELP("help", "Displays the list of available commands."),
-    QUIT("quit", "Saves the transportation network and terminates the application."),
+    ADD_JOURNEY("addJourney",
+            "Inserts a new journey into the transportation network."),
+    REM_JOURNEY("removeJourney",
+            "Removes the given journey from the transportation network."),
+    FIND_JOURNEY("findJourney",
+            "Finds the earliest journey that allows a passenger to travel from one station to another."),
+    FIND_JOURNEY_MIN_STOPS("findJourneyMinStops",
+            "Finds the direct journey with the minimum number of stops."),
+    MIN_TRANSFERS("minTransfers",
+            "Determines the minimum number of transfers required to travel between two stations."),
+    HELP("help",
+            "Displays the list of available commands."),
+    QUIT("quit",
+            "Saves the transportation network and terminates the application."),
     UNKNOWN("", "");
 
     private final String commandName;

@@ -18,15 +18,4 @@ public interface Stop extends Serializable {
      *
      */
     String getName();
-
-    /** Method for getting a stop's scheduled time of arrival as a LocalTime.
-     * @return Arrival time
-     *
-     */
-    LocalTime getTimeOfArrival();
-    /** Method for getting a stop's scheduled time of arrival as a string.
-     * @return Arrival time
-     *
-     */
-    String getTimeOfArrivalStr();
 }

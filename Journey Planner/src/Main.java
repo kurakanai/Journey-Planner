@@ -40,8 +40,8 @@ private static void addJourneyCmd(Scanner sc) {
     for(int i = 1; i <= numStops; i++){
         String station = sc.nextLine();
         LocalTime timeOfPassage = LocalTime.parse(sc.nextLine(), DateTimeFormatter.ofPattern("HH:mm"));
-        Stop depStation = new StopRecord(station, timeOfPassage);
-        journeyToAdd.addStation(depStation);
+        Stop depStation = database.getStop(station);
+        journeyToAdd.addStation(depStation, timeOfPassage);
     }
     try{
         database.addJourney(journeyToAdd);
@@ -59,7 +59,7 @@ private static void findJourneyCmd(Scanner sc) {
         Stop matchDeparture = foundJourney.getDep();
         Stop matchArrival = foundJourney.getDest();
         System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                matchDeparture.getTimeOfArrivalStr(), matchArrival.getName(), matchArrival.getTimeOfArrivalStr());
+                foundJourney.getDepTimeStr(), matchArrival.getName(), foundJourney.getTimeOfArrivalStr());
     } catch (StationInvalidException e){
         System.out.printf(STATION_INVALID);
     } catch (IncorrectOrderException e){
@@ -84,7 +84,7 @@ private static void findJourneyMinStopsCmd(Scanner sc) {
         Stop matchDeparture = foundJourney.getDep();
         Stop matchArrival = foundJourney.getDest();
         System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                matchDeparture.getTimeOfArrivalStr(), matchArrival.getName(), matchArrival.getTimeOfArrivalStr());
+                foundJourney.getTimeOfArrivalStr(), matchArrival.getName(), foundJourney.getTimeOfArrivalStr());
         System.out.printf(JOURNEY_GET_SUCCESS_STOPS_APPEND, totalStops);
     } catch (StationInvalidException e){
         System.out.printf(STATION_INVALID);
@@ -145,7 +145,9 @@ void main(String[] argv) {
             System.out.printf(DESER_FAIL);
         }
     }
-    Scanner sc = new Scanner(System.in);
-    cmdLoop(sc);
-    sc.close();
+    if(database.hasLoaded()){
+        Scanner sc = new Scanner(System.in);
+        cmdLoop(sc);
+        sc.close();
+    }
 }

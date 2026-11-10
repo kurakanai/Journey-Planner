@@ -6,6 +6,7 @@ import java.time.LocalTime;
 import java.util.Iterator;
 
 public class JourneyDBClass implements JourneyDB{
+    private boolean loadSuccess = false;
     @Override
     public void save() {
 
@@ -48,5 +49,20 @@ public class JourneyDBClass implements JourneyDB{
     @Override
     public Iterator<Journey> journeyIterator() throws NoSavedJourneysException {
         return null;
+    }
+
+    @Override
+    public Stop getStop(String id) {
+        return null;
+    }
+
+    @Override
+    public void addStop(String id) {
+
+    }
+
+    @Override
+    public boolean hasLoaded() {
+        return loadSuccess;
     }
 }

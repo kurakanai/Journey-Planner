@@ -11,20 +11,10 @@ package journeyDB;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-public record StopRecord(String name, LocalTime timeOfArrival) implements Stop {
+public record StopRecord(String name) implements Stop {
 
     @Override
     public String getName(){
         return name;
-    }
-
-    @Override
-    public LocalTime getTimeOfArrival(){
-        return timeOfArrival;
-    }
-
-    @Override
-    public String getTimeOfArrivalStr() {
-        return timeOfArrival.format(DateTimeFormatter.ofPattern("HH:mm"));
     }
 }
