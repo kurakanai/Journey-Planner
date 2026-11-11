@@ -1,14 +1,15 @@
 package journeyDB;
 
+import dataStructures.Map;
 import journeyDB.exceptions.*;
 import java.time.LocalTime;
-import java.util.HashMap;
-import java.util.Iterator;
+import dataStructures.SepChainHashTable;
+import dataStructures.Iterator;
 
 public class JourneyDBClass implements JourneyDB{
     private boolean loadSuccess = false;
-    public HashMap<String, Journey> journeyDB = new HashMap<>();
-    public HashMap<String, Stop> stopDB = new HashMap<>();
+    public Map<String, Journey> journeyDB = new SepChainHashTable<>();
+    public Map<String, Stop> stopDB = new SepChainHashTable<>();
     @Override
     public void save() {
 
@@ -26,18 +27,18 @@ public class JourneyDBClass implements JourneyDB{
 
     @Override
     public void addJourney(Journey journeyToAdd) throws JourneyAlreadyExistsException {
-        if(journeyDB.get(journeyToAdd.getId()) != null){
+        if(journeyDB.get(journeyToAdd.getId().toLowerCase()) != null){
             throw new JourneyAlreadyExistsException();
         }
-        journeyDB.put(journeyToAdd.getId(), journeyToAdd);
+        journeyDB.put(journeyToAdd.getId().toLowerCase(), journeyToAdd);
     }
 
     @Override
     public void remJourney(String journeyID) throws JourneyInvalidException {
-        if(journeyDB.get(journeyID) == null){
+        if(journeyDB.get(journeyID.toLowerCase()) == null){
             throw new JourneyInvalidException();
         }
-        journeyDB.remove(journeyID);
+        journeyDB.remove(journeyID.toLowerCase());
     }
 
     @Override
@@ -77,9 +78,10 @@ public class JourneyDBClass implements JourneyDB{
 
     @Override
     public Journey findJourneyMinStops
-            (String stationOrigin, String stationDestination, LocalTime minTime, LocalTime maxTime)
+            (String stationOrigin, String stationDestination, String minTime, String maxTime)
             throws StationInvalidException, NoDirectJourneyAvailableException,
             IncorrectOrderException {
+
         Stop origin = getStop(stationOrigin);
         Stop dest = getStop(stationDestination);
         checkPreReqsFind(origin, dest);
@@ -89,7 +91,7 @@ public class JourneyDBClass implements JourneyDB{
             while (it.hasNext()){
                 Journey candidate = it.next();
                 if(candidate.containsStop(origin) && candidate.containsStop(dest) &&
-                        !candidate.getDepTime().isBefore(minTime) && !candidate.getDepTime().isAfter(maxTime)){
+                        candidate.getDepTime().compareTo(minTime) >= 0 && candidate.getDepTime().compareTo(maxTime) <= 0){
                     if(toReturn == null || candidate.getStopsBetween(origin, dest)
                             < toReturn.getStopsBetween(origin, dest)){
                         toReturn = candidate;
@@ -110,7 +112,7 @@ public class JourneyDBClass implements JourneyDB{
         if(journeyDB.isEmpty()){
             throw new NoSavedJourneysException();
         }
-        return journeyDB.values().iterator();
+        return journeyDB.values();
     }
 
     @Override

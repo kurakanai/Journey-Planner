@@ -43,9 +43,16 @@ public class Main {
         Journey journeyToAdd = new JourneyClass(journeyID);
         for(int i = 1; i <= numStops; i++){
             String station = sc.nextLine();
-            LocalTime timeOfPassage = LocalTime.parse(sc.nextLine(), DateTimeFormatter.ofPattern("HH:mm"));
+            String arrivalTime;
+            String departureTime;
+            if(i != 1){
+                arrivalTime = sc.nextLine();
+            }
+            if(i != numStops){
+                departureTime = sc.nextLine();
+            }
             Stop depStation = database.getStop(station);
-            journeyToAdd.addStation(depStation, timeOfPassage);
+            journeyToAdd.addStation(depStation, arrivalTime, departureTime);
         }
         try{
             database.addJourney(journeyToAdd);

@@ -5,13 +5,11 @@ import java.time.LocalTime;
 
 public interface Journey extends Serializable
 {
-    public void addStation(Stop station, LocalTime arrivalTime);
+    public void addStation(Stop station, String arrivalTime, String departureTime);
     String getId();
     Stop getDep();
-    LocalTime getDepTime();
-    String getDepTimeStr();
+    String getDepTime();
     String getTimeOfArrival();
-    String getTimeOfArrivalStr();
     Stop getDest();
     boolean containsStop(Stop stop);
     int getStopsBetween(Stop dep, Stop arr);

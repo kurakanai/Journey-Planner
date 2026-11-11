@@ -11,9 +11,9 @@ package journeyDB;
 import journeyDB.exceptions.*;
 
 import java.time.LocalTime;
-import java.util.Iterator;
 
 import java.io.Serializable;
+import dataStructures.Iterator;
 
 public interface JourneyDB extends Serializable {
     /**

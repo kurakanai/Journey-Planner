@@ -1,16 +1,27 @@
 package journeyDB;
 
+import dataStructures.ArrayClass;
+import dataStructures.TwoWayList;
+
 import java.time.LocalTime;
 
 public class JourneyClass implements Journey{
 
     private final String id;
+    private TwoWayList listOfStations = new ArrayClass();
+    private Stop depStation, destStation;
     public JourneyClass(String id){
         this.id = id;
     }
     @Override
-    public void addStation(Stop station, LocalTime arrivalTime) {
-
+    public void addStation(Stop station, String arrivalTime, String departureTime) {
+        if(arrivalTime.isEmpty()){
+            depStation = station;
+        }
+        if(departureTime.isEmpty()){
+            destStation = station;
+        }
+        listOfStations.addLast(station);
     }
     @Override
     public String getId() {
@@ -19,17 +30,12 @@ public class JourneyClass implements Journey{
 
     @Override
     public Stop getDep() {
-        return null;
+        return depStation;
     }
 
     @Override
-    public LocalTime getDepTime() {
+    public String getDepTime() {
         return null;
-    }
-
-    @Override
-    public String getDepTimeStr() {
-        return "";
     }
 
     @Override
@@ -38,13 +44,8 @@ public class JourneyClass implements Journey{
     }
 
     @Override
-    public String getTimeOfArrivalStr() {
-        return "";
-    }
-
-    @Override
     public Stop getDest() {
-        return null;
+        return destStation;
     }
 
     @Override
