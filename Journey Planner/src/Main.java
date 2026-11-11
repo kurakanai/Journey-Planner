@@ -133,7 +133,7 @@ private static void cmdLoop(Scanner sc) {
     } while (!cmd.equals(Command.QUIT));
 }
 
-void main(String[] argv) {
+public static void main(String[] argv) {
     try{
         database.load();
         System.out.printf(DESER_SUCCESS);
