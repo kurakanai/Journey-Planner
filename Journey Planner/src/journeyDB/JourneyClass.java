@@ -4,7 +4,7 @@ import java.time.LocalTime;
 
 public class JourneyClass implements Journey{
 
-    private String id;
+    private final String id;
     public JourneyClass(String id){
         this.id = id;
     }
