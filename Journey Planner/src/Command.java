@@ -5,7 +5,7 @@
  * @version 1.0
  *
  */
-public enum Command implements CommandInterface {
+public enum Command{
     ADD_JOURNEY("addJourney",
             "Inserts a new journey into the transportation network."),
     REM_JOURNEY("removeJourney",
@@ -30,12 +30,10 @@ public enum Command implements CommandInterface {
         this.description = description;
     }
 
-    @Override
     public String getCommandName() {
         return commandName;
     }
 
-    @Override
     public String getDescription() {
         return description;
     }
