@@ -54,7 +54,7 @@ public interface JourneyDB extends Serializable {
      * @param passengerTime The current time where the passenger is.
      * @return The first journey that goes from stationOrigin after the specified time to stationDestination.
      */
-    Journey findJourney(String stationOrigin, String stationDestination, LocalTime passengerTime)
+    Journey findJourney(String stationOrigin, String stationDestination, LocalTime passengerTime, int index)
             throws StationInvalidException, IncorrectOrderException, NoDirectJourneyAvailableException, TimeInvalidException;
     /**
      * Method to get the journey that goes from stationOrigin between the specified times to stationDestination
@@ -66,18 +66,34 @@ public interface JourneyDB extends Serializable {
      * @return The journey that goes from stationOrigin between the specified times to stationDestination in the
      * least amount of stops and the amount of stops itself.
      */
-    Object[] findJourneyMinStops(String stationOrigin, String stationDestination, LocalTime minTime, LocalTime maxTime)
-    throws StationInvalidException, TimeInvalidException, TimeIntervalInvalidException,
+    Journey findJourneyMinStops(String stationOrigin, String stationDestination, LocalTime minTime, LocalTime maxTime)
+    throws StationInvalidException, NoDirectJourneyAvailableException,
             IncorrectOrderException;
 
     /**
-     * Method for getting the city database's iterator.
-     * @return The city database's iterator.
+     * Method for getting the journey database's iterator.
+     * @return The journey database's iterator.
      * @throws NoSavedJourneysException if the database is empty.
      *
      */
     Iterator<Journey> journeyIterator() throws NoSavedJourneysException;
+    /**
+     * Method for getting a stop (station) from its name.
+     * @param id The target stop's ID.
+     * @return The stop object with the target ID.
+     *
+     */
     Stop getStop(String id);
+    /**
+     * Method for adding a stop (station) with a specified name.
+     * @param id The target stop's ID.
+     *
+     */
     void addStop(String id);
+    /**
+     * Method for checking whether loading was successful.
+     * @return Whether loading was successful.
+     *
+     */
     boolean hasLoaded();
 }

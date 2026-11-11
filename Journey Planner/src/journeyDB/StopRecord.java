@@ -17,4 +17,9 @@ public record StopRecord(String name) implements Stop {
     public String getName(){
         return name;
     }
+
+    @Override
+    public int getPos() {
+        return 0;
+    }
 }

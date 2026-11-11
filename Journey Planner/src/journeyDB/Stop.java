@@ -18,4 +18,5 @@ public interface Stop extends Serializable {
      *
      */
     String getName();
+    int getPos();
 }
