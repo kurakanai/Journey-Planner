@@ -1,5 +1,6 @@
 import journeyDB.*;
 import journeyDB.exceptions.*;
+import java.util.Scanner;
 
 public static final String BYE_MESSAGE = """
         Transportation network saved.
