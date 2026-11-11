@@ -12,5 +12,20 @@ class BreadthIterator<E> implements Iterator<E> {
 
     public BreadthIterator(BTNode<E> root) {
     }
+
+    @Override
+    public boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public E next() throws NoSuchElementException {
+        return null;
+    }
+
+    @Override
+    public void rewind() {
+
+    }
     //TODO: Left as an exercise.
 }

@@ -54,8 +54,8 @@ public interface JourneyDB extends Serializable {
      * @param passengerTime The current time where the passenger is.
      * @return The first journey that goes from stationOrigin after the specified time to stationDestination.
      */
-    Journey findJourney(String stationOrigin, String stationDestination, LocalTime passengerTime, int index)
-            throws StationInvalidException, IncorrectOrderException, NoDirectJourneyAvailableException, TimeInvalidException;
+    Journey findJourney(String stationOrigin, String stationDestination, String passengerTime, int index)
+            throws StationInvalidException, IncorrectOrderException, NoDirectJourneyAvailableException;
     /**
      * Method to get the journey that goes from stationOrigin between the specified times to stationDestination
      * in the least amount of stops.
@@ -66,7 +66,7 @@ public interface JourneyDB extends Serializable {
      * @return The journey that goes from stationOrigin between the specified times to stationDestination in the
      * least amount of stops and the amount of stops itself.
      */
-    Journey findJourneyMinStops(String stationOrigin, String stationDestination, LocalTime minTime, LocalTime maxTime)
+    Journey findJourneyMinStops(String stationOrigin, String stationDestination, String minTime, String maxTime)
     throws StationInvalidException, NoDirectJourneyAvailableException,
             IncorrectOrderException;
 
@@ -89,7 +89,7 @@ public interface JourneyDB extends Serializable {
      * @param id The target stop's ID.
      *
      */
-    void addStop(String id);
+    void addStop(String id, int pos);
     /**
      * Method for checking whether loading was successful.
      * @return Whether loading was successful.

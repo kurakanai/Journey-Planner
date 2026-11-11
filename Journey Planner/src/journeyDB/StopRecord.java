@@ -8,11 +8,7 @@
 
 package journeyDB;
 
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
-public record StopRecord(String name) implements Stop {
-
+public record StopRecord(String name, int pos) implements Stop {
     @Override
     public String getName(){
         return name;
@@ -20,6 +16,6 @@ public record StopRecord(String name) implements Stop {
 
     @Override
     public int getPos() {
-        return 0;
+        return pos;
     }
 }

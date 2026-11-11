@@ -42,7 +42,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     @Override
-    public Journey findJourney(String stationOrigin, String stationDestination, LocalTime passengerTime, int index)
+    public Journey findJourney(String stationOrigin, String stationDestination, String passengerTime, int index)
             throws StationInvalidException, IncorrectOrderException, NoDirectJourneyAvailableException{
         Stop origin = getStop(stationOrigin);
         Stop dest = getStop(stationDestination);
@@ -53,7 +53,7 @@ public class JourneyDBClass implements JourneyDB{
             while (toReturn == null && it.hasNext()){
                 Journey candidate = it.next();
                 if(candidate.containsStop(origin) && candidate.containsStop(dest)
-                        && !candidate.getDepTime().isBefore(passengerTime)){
+                        && candidate.getDepTime().compareTo(passengerTime) >= 0){
                     toReturn = candidate;
                 }
             }
@@ -121,8 +121,8 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     @Override
-    public void addStop(String id) {
-        Stop stop = new StopRecord(id);
+    public void addStop(String id, int pos) {
+        Stop stop = new StopRecord(id, pos);
         stopDB.put(id, stop);
     }
 

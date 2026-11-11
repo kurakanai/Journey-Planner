@@ -1,14 +1,12 @@
 package journeyDB;
 
-import dataStructures.ArrayClass;
-import dataStructures.TwoWayList;
-
-import java.time.LocalTime;
+import dataStructures.Map;
+import dataStructures.SepChainHashTable;
 
 public class JourneyClass implements Journey{
 
-    private final String id;
-    private TwoWayList listOfStations = new ArrayClass();
+    private String id, depTime, arrTime;
+    public Map<String, StationInJourney> listOfStations = new SepChainHashTable<>();
     private Stop depStation, destStation;
     public JourneyClass(String id){
         this.id = id;
@@ -17,11 +15,14 @@ public class JourneyClass implements Journey{
     public void addStation(Stop station, String arrivalTime, String departureTime) {
         if(arrivalTime.isEmpty()){
             depStation = station;
+            depTime = departureTime;
         }
         if(departureTime.isEmpty()){
             destStation = station;
+            arrTime = arrivalTime;
         }
-        listOfStations.addLast(station);
+        StationInJourney stationInJourney = new StationInJourneyClass(station, arrTime, depTime, listOfStations.size());
+        listOfStations.put(station.getName().toLowerCase(), stationInJourney);
     }
     @Override
     public String getId() {
@@ -35,12 +36,12 @@ public class JourneyClass implements Journey{
 
     @Override
     public String getDepTime() {
-        return null;
+        return depTime;
     }
 
     @Override
     public String getTimeOfArrival() {
-        return "";
+        return arrTime;
     }
 
     @Override
@@ -50,11 +51,13 @@ public class JourneyClass implements Journey{
 
     @Override
     public boolean containsStop(Stop stop) {
-        return false;
+        return listOfStations.get(stop.getName()) != null;
     }
 
     @Override
     public int getStopsBetween(Stop dep, Stop arr) {
-        return 0;
+        StationInJourney targetDep = listOfStations.get(dep.getName());
+        StationInJourney targetArr = listOfStations.get(arr.getName());
+        return targetArr.getNum() - targetDep.getNum();
     }
 }

@@ -43,8 +43,8 @@ public class Main {
         Journey journeyToAdd = new JourneyClass(journeyID);
         for(int i = 1; i <= numStops; i++){
             String station = sc.nextLine();
-            String arrivalTime;
-            String departureTime;
+            String arrivalTime = "";
+            String departureTime = "";
             if(i != 1){
                 arrivalTime = sc.nextLine();
             }
@@ -66,18 +66,16 @@ public class Main {
         try {
             String stationOrigin = sc.nextLine();
             String stationDest = sc.nextLine();
-            LocalTime passengerTime = LocalTime.parse(sc.nextLine(), DateTimeFormatter.ofPattern("HH:mm"));
+            String passengerTime = sc.nextLine();
             Journey foundJourney = database.findJourney(stationOrigin, stationDest, passengerTime, 0);
             Stop matchDeparture = foundJourney.getDep();
             Stop matchArrival = foundJourney.getDest();
             System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                    foundJourney.getDepTimeStr(), matchArrival.getName(), foundJourney.getTimeOfArrivalStr());
+                    foundJourney.getDepTime(), matchArrival.getName(), foundJourney.getTimeOfArrival());
         } catch (StationInvalidException e){
             System.out.printf(STATION_INVALID);
         } catch (IncorrectOrderException e){
             System.out.printf(ORDER_INVALID);
-        } catch (TimeInvalidException e){
-            System.out.printf(TIME_INVALID);
         } catch (NoDirectJourneyAvailableException e){
             System.out.printf(JOURNEY_GET_FAIL_UNAVAILABLE);
         }
@@ -87,18 +85,17 @@ public class Main {
         try {
             String stationOrigin = sc.nextLine();
             String stationDest = sc.nextLine();
-            LocalTime minTime = LocalTime.parse(sc.nextInt() + ":" + sc.nextInt(), DateTimeFormatter.ofPattern("HH:mm"));
+            String minTime = sc.next();
+            String maxTime = sc.next();
             sc.nextLine();
-            LocalTime maxTime = LocalTime.parse(sc.nextInt() + ":" + sc.nextInt(), DateTimeFormatter.ofPattern("HH:mm"));
-            sc.nextLine();
-            if(maxTime.isBefore(minTime)){
+            if(minTime.compareTo(maxTime) > 0){
                 throw new TimeIntervalInvalidException();
             }
             Journey foundJourney = database.findJourneyMinStops(stationOrigin, stationDest, minTime, maxTime);
             Stop matchDeparture = foundJourney.getDep();
             Stop matchArrival = foundJourney.getDest();
             System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                    foundJourney.getTimeOfArrivalStr(), matchArrival.getName(), foundJourney.getTimeOfArrivalStr());
+                    foundJourney.getTimeOfArrival(), matchArrival.getName(), foundJourney.getTimeOfArrival());
             System.out.printf(JOURNEY_GET_SUCCESS_STOPS_APPEND,
                     foundJourney.getStopsBetween(database.getStop(stationOrigin), database.getStop(stationDest)));
         } catch (StationInvalidException e){
