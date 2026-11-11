@@ -101,6 +101,16 @@ public class Main {
         }
     }
 
+    private static void remJourneyCmd(Scanner sc) {
+        String journeyID = sc.nextLine();
+        try {
+            database.remJourney(journeyID);
+            System.out.println(JOURNEY_REM_SUCCESS);
+        } catch (JourneyInvalidException e){
+            System.out.println(JOURNEY_INVALID);
+        }
+    }
+
     private static void helpCmd() {
         for (Command cmd : Command.values()) {
             if (cmd != Command.UNKNOWN) {
@@ -112,16 +122,6 @@ public class Main {
     private static void quitCmd() {
         database.save();
         System.out.printf(BYE_MESSAGE);
-    }
-
-    private static void remJourneyCmd(Scanner sc) {
-        String journeyID = sc.nextLine();
-        try {
-            database.remJourney(journeyID);
-            System.out.println(JOURNEY_REM_SUCCESS);
-        } catch (JourneyInvalidException e){
-            System.out.println(JOURNEY_INVALID);
-        }
     }
 
     private static void cmdLoop(Scanner sc) {
