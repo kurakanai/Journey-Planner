@@ -23,7 +23,37 @@ public class JourneyClass implements Journey{
     }
 
     @Override
+    public LocalTime getDepTime() {
+        return null;
+    }
+
+    @Override
+    public String getDepTimeStr() {
+        return "";
+    }
+
+    @Override
+    public String getTimeOfArrival() {
+        return "";
+    }
+
+    @Override
+    public String getTimeOfArrivalStr() {
+        return "";
+    }
+
+    @Override
     public Stop getDest() {
         return null;
+    }
+
+    @Override
+    public boolean containsStop(Stop stop) {
+        return false;
+    }
+
+    @Override
+    public int getStopsBetween(Stop dep, Stop arr) {
+        return 0;
     }
 }
