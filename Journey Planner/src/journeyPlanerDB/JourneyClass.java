@@ -9,7 +9,7 @@ public class JourneyClass implements Journey{
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private final String id;
+    private String id;
     private int seq;
     public Map<String, Stop> listOfStops;
     private Station depStation, destStation;
