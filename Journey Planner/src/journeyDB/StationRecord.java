@@ -8,7 +8,7 @@
 
 package journeyDB;
 
-public record StopRecord(String name, int pos) implements Stop {
+public record StationRecord(String name, int pos) implements Station {
     @Override
     public String getName(){
         return name;

@@ -2,14 +2,13 @@ package journeyDB;
 
 import dataStructures.Map;
 import journeyDB.exceptions.*;
-import java.time.LocalTime;
 import dataStructures.SepChainHashTable;
 import dataStructures.Iterator;
 
 public class JourneyDBClass implements JourneyDB{
     private boolean loadSuccess = false;
     public Map<String, Journey> journeyDB = new SepChainHashTable<>();
-    public Map<String, Stop> stopDB = new SepChainHashTable<>();
+    public Map<String, Station> stopDB = new SepChainHashTable<>();
     @Override
     public void save() {
 
@@ -44,8 +43,8 @@ public class JourneyDBClass implements JourneyDB{
     @Override
     public Journey findJourney(String stationOrigin, String stationDestination, String passengerTime, int index)
             throws StationInvalidException, IncorrectOrderException, NoDirectJourneyAvailableException{
-        Stop origin = getStop(stationOrigin);
-        Stop dest = getStop(stationDestination);
+        Station origin = getStop(stationOrigin);
+        Station dest = getStop(stationDestination);
         checkPreReqsFind(origin, dest);
         Journey toReturn = null;
         try {
@@ -66,7 +65,7 @@ public class JourneyDBClass implements JourneyDB{
         return toReturn;
     }
 
-    private void checkPreReqsFind(Stop stationOrigin, Stop stationDestination)
+    private void checkPreReqsFind(Station stationOrigin, Station stationDestination)
             throws StationInvalidException, IncorrectOrderException {
         if (stationOrigin == null || stationDestination == null){
             throw new StationInvalidException();
@@ -82,8 +81,8 @@ public class JourneyDBClass implements JourneyDB{
             throws StationInvalidException, NoDirectJourneyAvailableException,
             IncorrectOrderException {
 
-        Stop origin = getStop(stationOrigin);
-        Stop dest = getStop(stationDestination);
+        Station origin = getStop(stationOrigin);
+        Station dest = getStop(stationDestination);
         checkPreReqsFind(origin, dest);
         Journey toReturn = null;
         try {
@@ -116,14 +115,14 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     @Override
-    public Stop getStop(String id) {
+    public Station getStop(String id) {
         return stopDB.get(id);
     }
 
     @Override
     public void addStop(String id, int pos) {
-        Stop stop = new StopRecord(id, pos);
-        stopDB.put(id, stop);
+        Station station = new StationRecord(id, pos);
+        stopDB.put(id, station);
     }
 
     @Override

@@ -9,9 +9,8 @@
 package journeyDB;
 
 import java.io.Serializable;
-import java.time.LocalTime;
 
-public interface Stop extends Serializable {
+public interface Station extends Serializable {
     /**
      * Method for getting a Stop's name.
      * @return Stop's name

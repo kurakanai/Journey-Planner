@@ -10,8 +10,6 @@ package journeyDB;
 
 import journeyDB.exceptions.*;
 
-import java.time.LocalTime;
-
 import java.io.Serializable;
 import dataStructures.Iterator;
 
@@ -83,7 +81,7 @@ public interface JourneyDB extends Serializable {
      * @return The stop object with the target ID.
      *
      */
-    Stop getStop(String id);
+    Station getStop(String id);
     /**
      * Method for adding a stop (station) with a specified name.
      * @param id The target stop's ID.

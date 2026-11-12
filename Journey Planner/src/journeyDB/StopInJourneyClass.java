@@ -1,7 +1,7 @@
 package journeyDB;
 
-public class StationInJourneyClass implements StationInJourney{
-    private Stop station;
+public class StopInJourneyClass implements StopInJourney {
+    private Station station;
     private String arrTime, depTime;
     private int num;
     @Override
@@ -15,7 +15,7 @@ public class StationInJourneyClass implements StationInJourney{
     }
 
     @Override
-    public Stop getStation() {
+    public Station getStation() {
         return station;
     }
 
@@ -24,7 +24,7 @@ public class StationInJourneyClass implements StationInJourney{
         return num;
     }
 
-    public StationInJourneyClass(Stop station, String arrTime, String depTime, int num){
+    public StopInJourneyClass(Station station, String arrTime, String depTime, int num){
         this.station = station;
         this.num = num;
         this.arrTime = arrTime;

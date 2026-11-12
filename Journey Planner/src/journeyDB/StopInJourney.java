@@ -1,8 +1,8 @@
 package journeyDB;
 
-public interface StationInJourney {
+public interface StopInJourney {
     String getArrTime();
     String getDepTime();
-    Stop getStation();
+    Station getStation();
     int getNum();
 }

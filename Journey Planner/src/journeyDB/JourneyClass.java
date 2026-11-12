@@ -6,13 +6,13 @@ import dataStructures.SepChainHashTable;
 public class JourneyClass implements Journey{
 
     private String id, depTime, arrTime;
-    public Map<String, StationInJourney> listOfStations = new SepChainHashTable<>();
-    private Stop depStation, destStation;
+    public Map<String, StopInJourney> listOfStations = new SepChainHashTable<>();
+    private Station depStation, destStation;
     public JourneyClass(String id){
         this.id = id;
     }
     @Override
-    public void addStation(Stop station, String arrivalTime, String departureTime) {
+    public void addStation(Station station, String arrivalTime, String departureTime) {
         if(arrivalTime.isEmpty()){
             depStation = station;
             depTime = departureTime;
@@ -21,8 +21,8 @@ public class JourneyClass implements Journey{
             destStation = station;
             arrTime = arrivalTime;
         }
-        StationInJourney stationInJourney = new StationInJourneyClass(station, arrTime, depTime, listOfStations.size());
-        listOfStations.put(station.getName().toLowerCase(), stationInJourney);
+        StopInJourney stopInJourney = new StopInJourneyClass(station, arrTime, depTime, listOfStations.size());
+        listOfStations.put(station.getName().toLowerCase(), stopInJourney);
     }
     @Override
     public String getId() {
@@ -30,7 +30,7 @@ public class JourneyClass implements Journey{
     }
 
     @Override
-    public Stop getDep() {
+    public Station getDep() {
         return depStation;
     }
 
@@ -45,19 +45,19 @@ public class JourneyClass implements Journey{
     }
 
     @Override
-    public Stop getDest() {
+    public Station getDest() {
         return destStation;
     }
 
     @Override
-    public boolean containsStop(Stop stop) {
-        return listOfStations.get(stop.getName()) != null;
+    public boolean containsStop(Station station) {
+        return listOfStations.get(station.getName()) != null;
     }
 
     @Override
-    public int getStopsBetween(Stop dep, Stop arr) {
-        StationInJourney targetDep = listOfStations.get(dep.getName());
-        StationInJourney targetArr = listOfStations.get(arr.getName());
+    public int getStopsBetween(Station dep, Station arr) {
+        StopInJourney targetDep = listOfStations.get(dep.getName());
+        StopInJourney targetArr = listOfStations.get(arr.getName());
         return targetArr.getNum() - targetDep.getNum();
     }
 }

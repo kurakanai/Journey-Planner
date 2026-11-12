@@ -40,5 +40,4 @@ abstract class BTree<E> extends LinkedTree<E> {
             return null;
         return ((BTNode<E>) root).furtherRightElement();
     }
-
 }

@@ -1,8 +1,6 @@
 import journeyDB.*;
 import journeyDB.exceptions.*;
 import java.util.Scanner;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 public class Main {
@@ -51,7 +49,7 @@ public class Main {
             if(i != numStops){
                 departureTime = sc.nextLine();
             }
-            Stop depStation = database.getStop(station);
+            Station depStation = database.getStop(station);
             journeyToAdd.addStation(depStation, arrivalTime, departureTime);
         }
         try{
@@ -68,8 +66,8 @@ public class Main {
             String stationDest = sc.nextLine();
             String passengerTime = sc.nextLine();
             Journey foundJourney = database.findJourney(stationOrigin, stationDest, passengerTime, 0);
-            Stop matchDeparture = foundJourney.getDep();
-            Stop matchArrival = foundJourney.getDest();
+            Station matchDeparture = foundJourney.getDep();
+            Station matchArrival = foundJourney.getDest();
             System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
                     foundJourney.getDepTime(), matchArrival.getName(), foundJourney.getTimeOfArrival());
         } catch (StationInvalidException e){
@@ -92,8 +90,8 @@ public class Main {
                 throw new TimeIntervalInvalidException();
             }
             Journey foundJourney = database.findJourneyMinStops(stationOrigin, stationDest, minTime, maxTime);
-            Stop matchDeparture = foundJourney.getDep();
-            Stop matchArrival = foundJourney.getDest();
+            Station matchDeparture = foundJourney.getDep();
+            Station matchArrival = foundJourney.getDest();
             System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
                     foundJourney.getTimeOfArrival(), matchArrival.getName(), foundJourney.getTimeOfArrival());
             System.out.printf(JOURNEY_GET_SUCCESS_STOPS_APPEND,
