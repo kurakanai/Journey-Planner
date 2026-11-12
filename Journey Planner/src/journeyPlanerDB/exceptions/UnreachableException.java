@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class SerFileNotFoundException extends Exception {
-    public SerFileNotFoundException() {
+import java.io.Serial;
+
+public class UnreachableException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public UnreachableException() {
         super();
     }
 }

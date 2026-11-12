@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class TimeInvalidException extends Exception {
-    public TimeInvalidException() {
+import java.io.Serial;
+
+public class JourneyAlreadyExistsException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public JourneyAlreadyExistsException() {
         super();
     }
 }

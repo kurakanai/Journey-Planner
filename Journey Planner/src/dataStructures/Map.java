@@ -1,5 +1,5 @@
 package dataStructures;
-import java.io.Serializable;
+import java.io.*;
 
 /**
  * map Abstract Data Type 
@@ -13,7 +13,12 @@ import java.io.Serializable;
 public interface Map<K,V> extends Serializable {
 
     record Entry<K,V>(K key,V value) implements Serializable {
+
+        @Serial
+        private static final long serialVersionUID = 1L;
+
         @Override
+        @SuppressWarnings("unchecked")
         public boolean equals(Object obj) {
             if (this==obj) return true;
             if (!(obj instanceof Entry))

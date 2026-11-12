@@ -3,19 +3,17 @@
  * @author Dinis Pó - d.po@campus.fct.unl.pt - 70975
  * @author Afonso Martins - afma.martins@campus.fct.unl.pt - 74365
  * @version 1.0
- *
  */
+
 public enum Command{
     ADD_JOURNEY("addJourney",
             "Inserts a new journey into the transportation network."),
-    REM_JOURNEY("removeJourney",
-            "Removes the given journey from the transportation network."),
     FIND_JOURNEY("findJourney",
             "Finds the earliest journey that allows a passenger to travel from one station to another."),
     FIND_JOURNEY_MIN_STOPS("findJourneyMinStops",
             "Finds the direct journey with the minimum number of stops."),
-    MIN_TRANSFERS("minTransfers",
-            "Determines the minimum number of transfers required to travel between two stations."),
+    REM_JOURNEY("removeJourney",
+            "Removes the given journey from the transportation network."),
     HELP("help",
             "Displays the list of available commands."),
     QUIT("quit",
@@ -30,10 +28,18 @@ public enum Command{
         this.description = description;
     }
 
+    /**
+     * Method to get the command's name
+     * @return the command's name
+     */
     public String getCommandName() {
         return commandName;
     }
 
+    /**
+     * Method to get the command's description
+     * @return the command's description
+     */
     public String getDescription() {
         return description;
     }
@@ -42,7 +48,6 @@ public enum Command{
      * Gets a command from a string.
      * @param text The string to parse as a Command.
      * @return The command object the string corresponds to.
-     *
      */
     public static Command fromString(String text) {
         Command comm = UNKNOWN;

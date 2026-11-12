@@ -11,6 +11,9 @@ import java.io.*;
  */
 public class SepChainHashTable<K,V> extends HashTable<K,V> {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     //Load factors
     static final float IDEAL_LOAD_FACTOR =0.75f;
     static final float MAX_LOAD_FACTOR =0.9f;
@@ -28,11 +31,12 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
        table = createTable(capacity);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private Set<Entry<K,V>>[] createTable(int capacity){
         Set<Entry<K,V>>[] aux;
         int arraySize = HashTable.nextPrime((int) (capacity / IDEAL_LOAD_FACTOR));
         maxSize = (int)(arraySize * MAX_LOAD_FACTOR);
+        // Compiler gives a warning.
         aux = (Set<Entry<K,V>>[]) new Set[arraySize];
         for ( int i = 0; i < arraySize; i++ )
             aux[i] = new SetLinkedList<>();
@@ -136,7 +140,7 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
         oos.writeInt(table.length);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     void readData(ObjectInputStream ios)
             throws IOException, ClassNotFoundException {
         int arraySize = ios.readInt();

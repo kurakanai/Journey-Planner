@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class IncorrectOrderException extends Exception {
-    public IncorrectOrderException() {
+import java.io.Serial;
+
+public class TimeInvalidException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public TimeInvalidException() {
         super();
     }
 }

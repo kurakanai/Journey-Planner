@@ -1,6 +1,5 @@
 package dataStructures;
 import java.io.Serial;
-import java.io.Serializable;
 
 /**
  * Singly List Node Implementation
@@ -11,9 +10,13 @@ import java.io.Serializable;
  */
 class SinglyListNode<E> implements LinkedNode<E> {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     /**
      * Element stored in the node.
      */
+    @SuppressWarnings("serial")
     private E element;
 
     /**

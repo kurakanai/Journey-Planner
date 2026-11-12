@@ -5,9 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+
+package journeyPlanerDB.exceptions;
+
+import java.io.Serial;
 
 public class NoDirectJourneyAvailableException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     public NoDirectJourneyAvailableException() {
         super();
     }

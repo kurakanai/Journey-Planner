@@ -1,9 +1,21 @@
-package journeyDB;
+package journeyPlanerDB;
 
-public class StopInJourneyClass implements StopInJourney {
+import java.io.Serial;
+
+public class StopClass implements Stop{
+    @Serial
+    private static final long serialVersionUID = 1L;
     private Station station;
     private String arrTime, depTime;
     private int num;
+
+    public StopClass(Station station, String arrTime, String depTime, int num){
+        this.station = station;
+        this.num = num;
+        this.arrTime = arrTime;
+        this.depTime = depTime;
+    }
+
     @Override
     public String getArrTime() {
         return arrTime;
@@ -22,12 +34,5 @@ public class StopInJourneyClass implements StopInJourney {
     @Override
     public int getNum() {
         return num;
-    }
-
-    public StopInJourneyClass(Station station, String arrTime, String depTime, int num){
-        this.station = station;
-        this.num = num;
-        this.arrTime = arrTime;
-        this.depTime = depTime;
     }
 }

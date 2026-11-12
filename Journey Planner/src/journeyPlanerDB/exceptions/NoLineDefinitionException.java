@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class StationInvalidException extends Exception {
-    public StationInvalidException() {
+import java.io.Serial;
+
+public class NoLineDefinitionException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public NoLineDefinitionException() {
         super();
     }
 }

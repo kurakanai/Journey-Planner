@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class NoLineDefinitionException extends Exception {
-    public NoLineDefinitionException() {
+import java.io.Serial;
+
+public class SerFileNotFoundException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public SerFileNotFoundException() {
         super();
     }
 }

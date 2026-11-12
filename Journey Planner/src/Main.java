@@ -1,7 +1,6 @@
-import journeyDB.*;
-import journeyDB.exceptions.*;
 import java.util.Scanner;
-import java.time.format.DateTimeParseException;
+import journeyPlanerDB.*;
+import journeyPlanerDB.exceptions.*;
 
 public class Main {
     public static final String BYE_MESSAGE = """
@@ -14,7 +13,6 @@ public class Main {
         Loading line definition. %d stations loaded.
         """;
     public static final String DESER_SUCCESS = "Transportation network restored successfully.\n";
-    public static final String DEST_UNREACHABLE = "Destination is unreachable.\n";
     public static final String JOURNEY_ADD_DUPE = "Journey already exists.\n";
     public static final String JOURNEY_ADD_SUCCESS = "Journey successfully added.\n";
     public static final String JOURNEY_GET_FAIL_UNAVAILABLE = "No direct journey is available.\n";
@@ -25,53 +23,32 @@ public class Main {
         Arrival station: %s
         Arrival time: %s
         """;
-    public static final String JOURNEY_GET_SUCCESS_STOPS_APPEND = "Stops: %d\n";
+    public static final String JOURNEY_GET_SUCCESS_STOPS = "Stops: %d\n";
     public static final String JOURNEY_INVALID = "Invalid journey.\n";
     public static final String JOURNEY_REM_SUCCESS = "Journey successfully removed.\n";
     public static final String ORDER_INVALID = "Stations are not in the correct order.\n";
     public static final String STATION_INVALID = "Invalid station.\n";
     public static final String TIME_INTERVAL_INVALID = "Invalid interval time.\n";
     public static final String TIME_INVALID = "Invalid time.\n";
+
+    //prepared for phase 2
+    public static final String DEST_UNREACHABLE = "Destination is unreachable.\n";
     public static final String TRANSFERS_MIN = "Minimum number of transfers: %d\n";
 
-    private static void addJourneyCmd(Scanner sc, JourneyDB database) {
-        String journeyID = sc.nextLine();
-        int numStops = sc.nextInt();
-        sc.nextLine();
-        Journey journeyToAdd = new JourneyClass(journeyID);
-        for(int i = 1; i <= numStops; i++){
-            String station = sc.nextLine();
-            String arrivalTime = "";
-            String departureTime = "";
-            if(i != 1){
-                arrivalTime = sc.nextLine();
-            }
-            if(i != numStops){
-                departureTime = sc.nextLine();
-            }
-            Station depStation = database.getStop(station);
-            journeyToAdd.addStation(depStation, arrivalTime, departureTime);
-        }
-        try{
-            database.addJourney(journeyToAdd);
-            System.out.printf(JOURNEY_ADD_SUCCESS);
-        } catch (JourneyAlreadyExistsException e){
-            System.out.printf(JOURNEY_ADD_DUPE);
-        }
-    }
-
     private static void findJourneyCmd(Scanner sc, JourneyDB database) {
+        String stationOrigin = sc.nextLine();
+        String stationDest = sc.nextLine();
+        String passengerTime = sc.nextLine();
         try {
-            String stationOrigin = sc.nextLine();
-            String stationDest = sc.nextLine();
-            String passengerTime = sc.nextLine();
-            Journey foundJourney = database.findJourney(stationOrigin, stationDest, passengerTime, 0);
-            Station matchDeparture = foundJourney.getDep();
-            Station matchArrival = foundJourney.getDest();
-            System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                    foundJourney.getDepTime(), matchArrival.getName(), foundJourney.getTimeOfArrival());
+            Journey found = database.findJourney(stationOrigin, stationDest, passengerTime);
+            Station origin = database.getStation(stationOrigin);
+            Station dest = database.getStation(stationDest);
+            System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, found.getId(), origin.getName(),
+                    found.getDepTime(origin), dest.getName(), found.getArrTime(dest));
         } catch (StationInvalidException e){
             System.out.printf(STATION_INVALID);
+        } catch (TimeInvalidException e){
+            System.out.printf(TIME_INVALID);
         } catch (IncorrectOrderException e){
             System.out.printf(ORDER_INVALID);
         } catch (NoDirectJourneyAvailableException e){
@@ -80,42 +57,70 @@ public class Main {
     }
 
     private static void findJourneyMinStopsCmd(Scanner sc, JourneyDB database) {
+        String stationOrigin = sc.nextLine();
+        String destStation = sc.nextLine();
+        String minTime = sc.next();
+        String maxTime = sc.next();
+        sc.nextLine();
         try {
-            String stationOrigin = sc.nextLine();
-            String stationDest = sc.nextLine();
-            String minTime = sc.next();
-            String maxTime = sc.next();
-            sc.nextLine();
-            if(minTime.compareTo(maxTime) > 0){
-                throw new TimeIntervalInvalidException();
-            }
-            Journey foundJourney = database.findJourneyMinStops(stationOrigin, stationDest, minTime, maxTime);
-            Station matchDeparture = foundJourney.getDep();
-            Station matchArrival = foundJourney.getDest();
-            System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, foundJourney.getId(), matchDeparture.getName(),
-                    foundJourney.getTimeOfArrival(), matchArrival.getName(), foundJourney.getTimeOfArrival());
-            System.out.printf(JOURNEY_GET_SUCCESS_STOPS_APPEND,
-                    foundJourney.getStopsBetween(database.getStop(stationOrigin), database.getStop(stationDest)));
+            Journey found = database.journeyMinStops(stationOrigin, destStation,
+                    minTime, maxTime);
+            Station origin = database.getStation(stationOrigin);
+            Station dest = database.getStation(destStation);
+            System.out.printf(JOURNEY_GET_SUCCESS_TEMPLATE, found.getId(), origin.getName(),
+                    found.getDepTime(origin), dest.getName(), found.getArrTime(dest));
+            System.out.printf(JOURNEY_GET_SUCCESS_STOPS, found.getStopsBetween(origin, dest));
         } catch (StationInvalidException e){
             System.out.printf(STATION_INVALID);
+        } catch (TimeInvalidException e){
+            System.out.printf(TIME_INVALID);
+        } catch (TimeIntervalInvalidException e){
+            System.out.printf(TIME_INTERVAL_INVALID);
         } catch (IncorrectOrderException e){
             System.out.printf(ORDER_INVALID);
         } catch (NoDirectJourneyAvailableException e) {
             System.out.printf(JOURNEY_GET_FAIL_UNAVAILABLE);
-        } catch (DateTimeParseException e){
-            System.out.printf(TIME_INVALID);
-        } catch (TimeIntervalInvalidException e){
-            System.out.printf(TIME_INTERVAL_INVALID);
         }
     }
 
+    private static void addJourneyCmd(Scanner sc, JourneyDB database) {
+        String id = sc.nextLine();
+        int numStops = sc.nextInt();
+        sc.nextLine();
+        Journey journeyToAdd = inputJourney(sc, id, numStops, database);
+        try{
+            database.addJourney(journeyToAdd);
+            System.out.printf(JOURNEY_ADD_SUCCESS);
+        } catch(JourneyAlreadyExistsException e){
+            System.out.printf(JOURNEY_ADD_DUPE);
+        }
+    }
+
+    private static Journey inputJourney(Scanner sc, String id, int stops, JourneyDB database){
+        Journey journeyToAdd = new JourneyClass(id);
+        for(int i = 1; i <= stops; i++){
+            String station = sc.nextLine();
+            String arrivalTime = "";
+            String departureTime = "";
+            if(i != 1){
+                arrivalTime = sc.nextLine();
+            }
+            if(i != stops){
+                departureTime = sc.nextLine();
+            }
+            Station depStation = database.getStation(station);
+            journeyToAdd.addStop(depStation, arrivalTime, departureTime);
+        }
+        return journeyToAdd;
+    }
+
     private static void remJourneyCmd(Scanner sc, JourneyDB database) {
-        String journeyID = sc.nextLine();
+        String id = sc.nextLine();
         try {
-            database.remJourney(journeyID);
-            System.out.println(JOURNEY_REM_SUCCESS);
+            database.removeJourney(id);
+            System.out.printf(JOURNEY_REM_SUCCESS);
         } catch (JourneyInvalidException e){
-            System.out.println(JOURNEY_INVALID);
+            System.out.printf(JOURNEY_INVALID);
         }
     }
 
@@ -147,24 +152,32 @@ public class Main {
         } while (!cmd.equals(Command.QUIT));
     }
 
-    public static void main(String[] argv) {
-        JourneyDB database = new JourneyDBClass();
-        try{
+    private static boolean cmdLoad(JourneyDB database, String[] args) {
+        try {
             database.load();
             System.out.printf(DESER_SUCCESS);
-        }
-        catch (SerFileNotFoundException e){
-            try{
-                int stationsLoaded = database.loadLD(argv[0]);
+            return true;
+        } catch (SerFileNotFoundException e) {
+            try {
+                if (args.length == 0) {
+                    throw new NoLineDefinitionException();
+                }
+                int stationsLoaded = database.loadStations(args[0]);
                 System.out.printf(DESER_FALLBACK_SUCCESS, stationsLoaded);
-            } catch (NoLineDefinitionException ex){
+                return true;
+            } catch (NoLineDefinitionException ex) {
                 System.out.printf(DESER_FAIL);
+                return false;
             }
         }
-        if(database.hasLoaded()){
-            Scanner sc = new Scanner(System.in);
-            cmdLoop(sc, database);
-            sc.close();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        JourneyDB dataBase = new JourneyDBClass();
+        if (cmdLoad(dataBase, args)) {
+            cmdLoop(sc, dataBase);
         }
+        sc.close();
     }
 }

@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class JourneyInvalidException extends Exception {
-    public JourneyInvalidException() {
+import java.io.Serial;
+
+public class NoSavedJourneysException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public NoSavedJourneysException() {
         super();
     }
 }

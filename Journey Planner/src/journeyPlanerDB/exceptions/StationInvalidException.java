@@ -5,10 +5,16 @@
  * @version 1.0
  *
  */
-package journeyDB.exceptions;
+package journeyPlanerDB.exceptions;
 
-public class JourneyAlreadyExistsException extends Exception {
-    public JourneyAlreadyExistsException() {
+import java.io.Serial;
+
+public class StationInvalidException extends Exception {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    public StationInvalidException() {
         super();
     }
 }
