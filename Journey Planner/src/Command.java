@@ -5,6 +5,9 @@
  * @version 1.0
  */
 
+/**
+ * @complexity Time: O(1)
+ */
 public enum Command{
     ADD_JOURNEY("addJourney",
             "Inserts a new journey into the transportation network."),
@@ -31,6 +34,7 @@ public enum Command{
     /**
      * Method to get the command's name
      * @return the command's name
+     * @complexity Time: O(1)
      */
     public String getCommandName() {
         return commandName;
@@ -39,6 +43,7 @@ public enum Command{
     /**
      * Method to get the command's description
      * @return the command's description
+     * @complexity Time: O(1)
      */
     public String getDescription() {
         return description;
@@ -48,6 +53,7 @@ public enum Command{
      * Gets a command from a string.
      * @param text The string to parse as a Command.
      * @return The command object the string corresponds to.
+     * @complexity Time: O(1)
      */
     public static Command fromString(String text) {
         Command comm = UNKNOWN;
