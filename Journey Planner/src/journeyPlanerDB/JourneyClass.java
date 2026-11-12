@@ -9,11 +9,15 @@ public class JourneyClass implements Journey{
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private String id;
+    private final String id;
     private int seq;
     public Map<String, Stop> listOfStops;
     private Station depStation, destStation;
 
+    /**
+     * Constructor method for a journey class.
+     * @param id Journey's desired ID on the system.
+     */
     public JourneyClass(String id) {
         this.id = id;
         listOfStops = new SepChainHashTable<>();
