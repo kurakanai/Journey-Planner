@@ -171,7 +171,7 @@ public class Main {
 
     /**
      * Logic for the quit command. This also saves the database onto a file and prints a quit message.
-     * @param JourneyDB Database that will be saved.
+     * @param database Database that will be saved.
      * @complexity Time: O(n)
      */
     private static void quitCmd(JourneyDB database) {
