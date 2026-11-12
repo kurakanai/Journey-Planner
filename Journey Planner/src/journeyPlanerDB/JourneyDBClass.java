@@ -88,9 +88,10 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     @Override
-    public Journey journeyMinStops(String origin, String destStation, String minTime, String maxTime)
-            throws StationInvalidException, TimeInvalidException, TimeIntervalInvalidException,
-            IncorrectOrderException, NoDirectJourneyAvailableException {
+    public Journey journeyMinStops(String origin, String destStation, String minTime,
+            String maxTime) throws StationInvalidException, TimeInvalidException,
+            TimeIntervalInvalidException, IncorrectOrderException,
+            NoDirectJourneyAvailableException {
         Station orig = getStation(origin);
         Station dest = getStation(destStation);
         checkStations(orig, dest);
