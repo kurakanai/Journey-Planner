@@ -99,6 +99,7 @@ public class Main {
      * Logic for the addJourney command.
      * @param sc Scanner to read input from.
      * @param database The loaded journey database.
+     * @complexity Time:
      */
     private static void addJourneyCmd(Scanner sc, JourneyDB database) {
         String id = sc.nextLine();
@@ -120,6 +121,7 @@ public class Main {
      * @param stops Journey's number of stops
      * @param database Database where the stations are stored.
      * @return The journey created by the user input
+     * @complexity Time:
      */
     private static Journey inputJourney(Scanner sc, String id, int stops, JourneyDB database){
         Journey journeyToAdd = new JourneyClass(id);
@@ -140,9 +142,10 @@ public class Main {
     }
 
     /**
-     *
-     * @param sc
-     * @param database
+     * Logic for the removeJourney command
+     * @param sc Main's scanner
+     * @param database database where the journey is going to be removed
+     * @complexity Time:
      */
     private static void remJourneyCmd(Scanner sc, JourneyDB database) {
         String id = sc.nextLine();
