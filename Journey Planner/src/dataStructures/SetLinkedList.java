@@ -2,6 +2,9 @@ package dataStructures;
 
 import java.io.Serial;
 
+/**
+ * @complexity Space O(n)
+ */
 public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
 
     @Serial

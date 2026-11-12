@@ -8,6 +8,7 @@ import java.io.*;
  * @author AED  Team
  * @version 1.0
  * @param <E> Generic Element
+ * @complexity Space: O(n)
  */
 abstract class LinkedList<E> implements Serializable {
 
@@ -43,6 +44,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * Returns true iff the list contains no elements.
      * @return true if the list is empty
+     * @complexity Time: O(1)
      */
     public boolean isEmpty() {
         return currentSize == 0;
@@ -51,6 +53,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * Returns the number of elements in the list.
      * @return number of elements in the list
+     * @complexity Time: O(1)
      */
     public int size() {
         return currentSize;
@@ -59,6 +62,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * Returns an iterator of the elements in the list (in a proper sequence).
      * @return Iterator of the elements in the list
+     * @complexity Time: O(1)
      */
     public Iterator<E> iterator() {
         return new LinkedIterator<>(head);
@@ -67,6 +71,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * Insert a node on the head of list
      * @param newNode
+     * @complexity Time: O(1)
      */
     void addFirstNode(LinkedNode<E> newNode){
         newNode.setNext(head);
@@ -79,6 +84,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * Insert a node on the tail of list
      * @param newNode
+     * @complexity Time: O(1)
      */
     void addLastNode(LinkedNode<E> newNode){
         if(isEmpty())
@@ -93,6 +99,7 @@ abstract class LinkedList<E> implements Serializable {
      * Record with two nodes (prev, node)
      * @param prev
      * @param node
+     * @complexity Space: O(1)
      */
     record pairNode<E>(LinkedNode<E> prev, LinkedNode<E> node){}
 
@@ -100,6 +107,7 @@ abstract class LinkedList<E> implements Serializable {
      * Insert node (newNode) between pair.previous() and pair.node()
      * @pre: pair.previous()!=null && pair.node()!=null
      * @param newNode
+     * @complexity Time: O(1)
      */
     void addMiddleNode(pairNode<E> pair,LinkedNode<E> newNode){
         newNode.setNext(pair.node());
@@ -111,6 +119,7 @@ abstract class LinkedList<E> implements Serializable {
      * Removes the first node in the list.
      * @pre: !isEmpty()
      * @return
+     * @complexity Time: O(1)
      */
     E removeFirstNode(){
         E firstElem = head.getElement();
@@ -124,6 +133,7 @@ abstract class LinkedList<E> implements Serializable {
     /**
      * remove the last node (pair.node()) of the list
      * @return
+     * @complexity Time: O(1)
      */
     E removeLastNode(pairNode<E> pair){
         E lastElem = pair.node().getElement();
@@ -135,8 +145,9 @@ abstract class LinkedList<E> implements Serializable {
 
     /**
      * remove the node pair.node()
-     @pre: pair.previous()!=null && pair.node()!=null
-      * @param pair
+     * @pre: pair.previous()!=null && pair.node()!=null
+     * @param pair
+     * @complexity Time: O(1)
      */
     void removeMiddleNode(pairNode<E> pair) {
         pair.prev().setNext(pair.node().getNext());
@@ -147,6 +158,7 @@ abstract class LinkedList<E> implements Serializable {
      *
      * @param element
      * @return pair with the previous node and the element node, Or null if no element
+     * @complexity Time: best O(1), worst O(n)
      */
     pairNode<E>  nodeOf(E element){
         LinkedNode<E> prev = null;
@@ -160,14 +172,25 @@ abstract class LinkedList<E> implements Serializable {
         return null;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     LinkedNode<E> getFirstNode(){
         return head;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     LinkedNode<E> getLastNode(){
         return tail;
     }
+
     // MANUAL SERIALIZATION
+
+    /**
+     * @complexity Time: O(n)
+     */
     @Serial
     private void writeObject(ObjectOutputStream oos) throws IOException {
         writeData(oos);
@@ -179,7 +202,9 @@ abstract class LinkedList<E> implements Serializable {
         }
     }
 
-    // MANUAL DESERIALIZATION
+    /**
+     * @complexity Time: O(n)
+     */
     @Serial
     private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
         int iSize = ois.readInt(); // read the size

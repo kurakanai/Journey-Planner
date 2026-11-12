@@ -6,7 +6,7 @@ import java.io.Serial;
  * @author AED  Team
  * @version 1.0
  * @param <E> Generic Element
- *
+ * @complexity Space O(1)
  */
 class SinglyListNode<E> implements LinkedNode<E> {
 
@@ -37,6 +37,7 @@ class SinglyListNode<E> implements LinkedNode<E> {
     /**
      *
      * @param theElement to be contained in the node
+     * @complexity Time: O(1)
      */
     public SinglyListNode( E theElement ) {
         this(theElement, null);
@@ -45,6 +46,7 @@ class SinglyListNode<E> implements LinkedNode<E> {
     /**
      *
      * @return the element contained in the node
+     * @complexity Time: O(1)
      */
     public E getElement( ) {
         return element;
@@ -53,6 +55,7 @@ class SinglyListNode<E> implements LinkedNode<E> {
     /**
      *
      * @return the next node
+     * @complexity Time: O(1)
      */
     public LinkedNode<E> getNext( ) {
         return next;
@@ -61,6 +64,7 @@ class SinglyListNode<E> implements LinkedNode<E> {
     /**
      *
      * @param newElement - New element to replace the current element
+     * @complexity Time: O(1)
      */
     public void setElement( E newElement ) {
         element = newElement;
@@ -69,6 +73,7 @@ class SinglyListNode<E> implements LinkedNode<E> {
     /**
      *
      * @param newNext - node to replace the next node
+     * @complexity Time: O(1)
      */
     public void setNext( LinkedNode<E> newNext ) {
         next = newNext;
