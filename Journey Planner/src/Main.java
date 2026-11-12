@@ -36,9 +36,9 @@ public class Main {
     public static final String TRANSFERS_MIN = "Minimum number of transfers: %d\n";
 
     /**
-     *
-     * @param sc
-     * @param database
+     * Logic for the findJourney command.
+     * @param sc Scanner to read input from.
+     * @param database The loaded journey database.
      * @complexity Time: O(n)
      */
     private static void findJourneyCmd(Scanner sc, JourneyDB database) {
@@ -63,9 +63,9 @@ public class Main {
     }
 
     /**
-     *
-     * @param sc
-     * @param database
+     * Logic for the findJourneyMinStops command.
+     * @param sc Scanner to read input from.
+     * @param database The loaded journey database.
      * @complexity Time: O(n)
      */
     private static void findJourneyMinStopsCmd(Scanner sc, JourneyDB database) {
@@ -96,9 +96,9 @@ public class Main {
     }
 
     /**
-     *
-     * @param sc
-     * @param database
+     * Logic for the addJourney command.
+     * @param sc Scanner to read input from.
+     * @param database The loaded journey database.
      */
     private static void addJourneyCmd(Scanner sc, JourneyDB database) {
         String id = sc.nextLine();
