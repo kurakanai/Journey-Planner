@@ -35,6 +35,12 @@ public class Main {
     public static final String DEST_UNREACHABLE = "Destination is unreachable.\n";
     public static final String TRANSFERS_MIN = "Minimum number of transfers: %d\n";
 
+    /**
+     *
+     * @param sc
+     * @param database
+     * @complexity Time: O(n)
+     */
     private static void findJourneyCmd(Scanner sc, JourneyDB database) {
         String stationOrigin = sc.nextLine();
         String stationDest = sc.nextLine();
@@ -56,6 +62,12 @@ public class Main {
         }
     }
 
+    /**
+     *
+     * @param sc
+     * @param database
+     * @complexity Time: O(n)
+     */
     private static void findJourneyMinStopsCmd(Scanner sc, JourneyDB database) {
         String stationOrigin = sc.nextLine();
         String destStation = sc.nextLine();
@@ -83,6 +95,11 @@ public class Main {
         }
     }
 
+    /**
+     *
+     * @param sc
+     * @param database
+     */
     private static void addJourneyCmd(Scanner sc, JourneyDB database) {
         String id = sc.nextLine();
         int numStops = sc.nextInt();
@@ -96,6 +113,14 @@ public class Main {
         }
     }
 
+    /**
+     * Creates a journey form the user input
+     * @param sc Main's scanner
+     * @param id Journey's id
+     * @param stops Journey's number of stops
+     * @param database Database where the stations are stored.
+     * @return The journey created by the user input
+     */
     private static Journey inputJourney(Scanner sc, String id, int stops, JourneyDB database){
         Journey journeyToAdd = new JourneyClass(id);
         for(int i = 1; i <= stops; i++){
@@ -114,6 +139,11 @@ public class Main {
         return journeyToAdd;
     }
 
+    /**
+     *
+     * @param sc
+     * @param database
+     */
     private static void remJourneyCmd(Scanner sc, JourneyDB database) {
         String id = sc.nextLine();
         try {
@@ -124,6 +154,10 @@ public class Main {
         }
     }
 
+    /**
+     * Logic for the help command. Simply prints all available commands and what they do.
+     * @complexity Time: O(1)
+     */
     private static void helpCmd() {
         for (Command cmd : Command.values()) {
             if (cmd != Command.UNKNOWN) {
@@ -132,11 +166,23 @@ public class Main {
         }
     }
 
+    /**
+     * Logic for the quit command. This also saves the database onto a file and prints a quit message.
+     * @param JourneyDB Database that will be saved.
+     * @complexity Time: O(n)
+     */
     private static void quitCmd(JourneyDB database) {
         database.save();
         System.out.printf(BYE_MESSAGE);
     }
 
+    /**
+     * This method keeps the input going, parsing the commands and executing their respective
+     * method until a quit command is issued.
+     * @param sc Main's scanner.
+     * @param database The loaded journey database.
+     * @complexity Time: best O(n), worst O(m.n) (for m commands)
+     */
     private static void cmdLoop(Scanner sc, JourneyDB database) {
         Command cmd;
         do {
@@ -152,6 +198,14 @@ public class Main {
         } while (!cmd.equals(Command.QUIT));
     }
 
+    /**
+     * Logic responsible for loading the journey database file onto memory.
+     * If the file doesn't exist tries to load the line from a file
+     * @param database Database that will be saved.
+     * @param args args[0] is the file to load the line
+     * @return true if the line ou the database was loaded else return false
+     * @complexity Time: O(n)
+     */
     private static boolean cmdLoad(JourneyDB database, String[] args) {
         try {
             database.load();
