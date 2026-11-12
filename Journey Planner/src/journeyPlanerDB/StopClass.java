@@ -2,11 +2,17 @@ package journeyPlanerDB;
 
 import java.io.Serial;
 
+/**
+ * @complexity Space O(1)
+ */
 public class StopClass implements Stop{
+
     @Serial
     private static final long serialVersionUID = 1L;
+
     private Station station;
-    private String arrTime, depTime;
+    private String arrTime;
+    private String depTime;
     private int num;
 
     public StopClass(Station station, String arrTime, String depTime, int num){
@@ -16,21 +22,33 @@ public class StopClass implements Stop{
         this.depTime = depTime;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     @Override
     public String getArrTime() {
         return arrTime;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     @Override
     public String getDepTime() {
         return depTime;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     @Override
     public Station getStation() {
         return station;
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     @Override
     public int getNum() {
         return num;
