@@ -5,7 +5,7 @@ import dataStructures.*;
 import java.io.*;
 
 /**
- * @complexity Space: O(s) s stops
+ * @complexity Space: O(n)
  */
 public class JourneyClass implements Journey{
 
@@ -27,7 +27,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: O(1)
+     * @complexity Time: O(n)
      */
     @Override
     public String getId() {
@@ -43,7 +43,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: O(1)
+     * @complexity Time: O(n)
      */
     @Override
     public int getSeq() {
@@ -51,7 +51,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: O(1)
+     * @complexity Time: O(n)
      */
     @Override
     public Station getDepStation() {
@@ -59,7 +59,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: O(1)
+     * @complexity Time: O(n)
      */
     @Override
     public Station getDestStation() {
@@ -67,7 +67,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: best O(1), worst O(s) s stops
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public String getDepTime(Station station){
@@ -76,7 +76,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: best O(1), worst O(s) s stops
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public String getArrTime(Station station){
@@ -85,7 +85,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: best O(1), worst O(s) s stops
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public boolean containsStop(Station station) {
@@ -93,7 +93,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: best O(1), worst O(s) s stops
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public int getStopsBetween(Station dep, Station arr) {
@@ -103,7 +103,7 @@ public class JourneyClass implements Journey{
     }
 
     /**
-     * @complexity Time: best O(1), worst O(s) s stops
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public void addStop(Station station, String arrivalTime, String departureTime){

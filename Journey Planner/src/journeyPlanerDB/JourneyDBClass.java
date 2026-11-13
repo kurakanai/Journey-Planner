@@ -26,7 +26,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public Station getStation(String name){
@@ -34,7 +34,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public void addJourney(Journey journeyToAdd) throws JourneyAlreadyExistsException{
@@ -45,7 +45,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public void addStation(String name, int pos){
@@ -54,7 +54,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public void removeJourney(String id) throws JourneyInvalidException{
@@ -65,7 +65,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     @Override
     public Journey findJourney(String origin, String destination, String time)
@@ -93,7 +93,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param time the time that the passenger arrives to the station of origin
      * @return the journey that stops at both stations and has the earliest departure time
      * @throws NoDirectJourneyAvailableException if there is no suitable journey
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     private Journey findJourneyToReturn(Station orig, Station dest, String time)
             throws NoDirectJourneyAvailableException {
@@ -116,7 +116,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     @Override
     public Journey journeyMinStops(String origin, String destStation, String minTime,
@@ -148,7 +148,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param maxTime the maximum time that a passenger can depart
      * @return the journey with the minimum stops between stations
      * @throws NoDirectJourneyAvailableException if there is no journey that fits the criteria
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     private Journey findMinStopJourney(Station origin, Station dest, String minTime,
                                        String maxTime) throws NoDirectJourneyAvailableException {
@@ -181,7 +181,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param orig the station of origin
      * @param dest the destination station
      * @return true if the candidate has fewer stops between the stations, else return false
-     * @complexity
+     * @complexity best O(1), worst O(n)
      */
     private boolean isBetterMinStops(Journey candidate, Journey best, Station orig, Station dest){
         int cmp = candidate.getStopsBetween(orig, dest) - best.getStopsBetween(orig, dest);
@@ -197,7 +197,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param best the best journey so far
      * @param origin the station that we want to compare which departures sooner
      * @return true if the candidate is better else return false
-     * @complexity Time:
+     * @complexity best O(1), worst O(n)
      */
     private boolean isBetterFind(Journey candidate, Journey best, Station origin){
         int cmp = candidate.getDepTime(origin).compareTo(best.getDepTime(origin));
@@ -209,7 +209,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param stationOrigin first station
      * @param stationDestination second station
      * @throws IncorrectOrderException if the stations are in order
-     * @complexity Time:
+     * @complexity best O(1)
      */
     private void checkOrder(Station stationOrigin, Station stationDestination)
             throws IncorrectOrderException{
@@ -221,7 +221,7 @@ public class JourneyDBClass implements JourneyDB{
      * Method to check if the given time is on the format ("HH:mm")
      * @param time The time to check
      * @return true if is valid else return false
-     * @complexity Time:
+     * @complexity Time: O(1)
      */
     private boolean isValidTime(String time){
         if (time == null || time.length() != 5 || time.charAt(2) != ':')
@@ -240,7 +240,7 @@ public class JourneyDBClass implements JourneyDB{
      * @param stationOrigin first station to check
      * @param stationDestination second station to check
      * @throws StationInvalidException if one of the stations(or both) doesn't exist
-     * @complexity Time:
+     * @complexity Time: O(1)
      */
     private void checkStations(Station stationOrigin, Station stationDestination)
             throws StationInvalidException{
@@ -253,7 +253,7 @@ public class JourneyDBClass implements JourneyDB{
      * Method for getting an iterator for all journeys
      * @return an iterator for all journeys
      * @throws NoSavedJourneysException if there is no journeys
-     * @complexity Time:
+     * @complexity Time: O(1)
      */
     private Iterator<Journey> journeyIterator() throws NoSavedJourneysException {
         if(journeys.isEmpty()){
@@ -263,7 +263,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     @Override
     public int loadStations(String arg) throws NoLineDefinitionException{
@@ -279,7 +279,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -299,7 +299,7 @@ public class JourneyDBClass implements JourneyDB{
     }
 
     /**
-     * @complexity Time:
+     * @complexity Time: O(n)
      */
     @Override
     public void save(){
