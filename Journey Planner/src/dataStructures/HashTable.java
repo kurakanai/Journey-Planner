@@ -7,6 +7,7 @@ import java.io.*;
  * @version 1.0
  * @param <K> Generic Key
  * @param <V> Generic Value
+ * @complexity Space: O(n)
  */
 abstract class HashTable<K,V> implements Map<K,V>{
 
@@ -34,6 +35,10 @@ abstract class HashTable<K,V> implements Map<K,V>{
      // Returns a prime number that is not less than the
      // specified number; or zero if all such primes are greater
      // than Integer.MAX VALUE.
+
+    /**
+     * @complexity Time: O(1)
+     */
      protected static int nextPrime( int number ){
          for ( int prime : PRIMES )
              if ( prime >= number )
@@ -53,6 +58,10 @@ abstract class HashTable<K,V> implements Map<K,V>{
              1431655751, 2147483647};
 
      // Returns true iff the hash table needs to do rehashing.
+
+    /**
+     * @complexity Time: O(1)
+     */
      protected boolean isFull( ){
          return currentSize == maxSize;
      }
@@ -61,6 +70,7 @@ abstract class HashTable<K,V> implements Map<K,V>{
       * Returns true iff the map contains no entries.
       *
       * @return true if the map is empty
+      * @complexity Time: O(1)
       */
      public boolean isEmpty() {
          return currentSize==0;
@@ -70,6 +80,7 @@ abstract class HashTable<K,V> implements Map<K,V>{
       * Returns the number of entries in the map.
       *
       * @return number of elements in the map
+      * @complexity Time: O(1)
       */
      public int size() {
          return currentSize;
@@ -116,6 +127,10 @@ abstract class HashTable<K,V> implements Map<K,V>{
      public abstract Iterator<Entry<K, V>> iterator();
 
     // MANUAL SERIALIZATION
+
+    /**
+     * @complexity Time: O(n)
+     */
     @Serial
     private void writeObject(ObjectOutputStream oos) throws IOException {
         oos.defaultWriteObject(); // write the normal attributes
@@ -128,6 +143,10 @@ abstract class HashTable<K,V> implements Map<K,V>{
     }
 
     // MANUAL DESERIALIZATION
+
+    /**
+     * @complexity Time: best O(n), worst O(n^2)
+     */
     @Serial
     private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
         ois.defaultReadObject();      // read the normal attributes

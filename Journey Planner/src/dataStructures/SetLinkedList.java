@@ -14,6 +14,9 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
         super();
     }
 
+    /**
+     * @complexity Time: O(1)
+     */
     @Override
     void addElem(E element) {
         addLastNode(new SinglyListNode<>(element));
@@ -26,6 +29,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
      * @param element
      * @return an element in the set equals to a specified element,
      * or null otherwise
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public E get(E element) {
@@ -41,6 +45,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
      *
      * @param element
      * @return
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public boolean contains(E element) {
@@ -55,6 +60,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
      * otherwise returns false
      * @param element to be added
      * @return true if insert the element, otherwise false
+     * @complexity Time: O(n)
      */
     public boolean put(E element){
         if (nodeOf(element) != null)
@@ -71,6 +77,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
      *
      * @param element to be added
      * @return old element, otherwise null
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public E replace(E element) {
@@ -90,6 +97,7 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
      * @param element to be removed
      * @return element removed,
      * or null if the set does not an element equals
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public E remove(E element) {
@@ -108,11 +116,16 @@ public class SetLinkedList<E> extends LinkedList<E> implements Set<E> {
         return removed;
     }
 
-    
+    /**
+     * @complexity Time: best O(1), worst O(n)
+     */
     private void invariant(){
         assert allDif();
     }
 
+    /**
+     * @complexity Time: best O(n), worst O(n^2)
+     */
     private boolean allDif() {
         for (LinkedNode<E> a = head; a != null; a = a.getNext())
             for (LinkedNode<E> b = a.getNext(); b != null; b = b.getNext())

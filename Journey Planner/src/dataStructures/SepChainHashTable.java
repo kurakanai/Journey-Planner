@@ -8,6 +8,7 @@ import java.io.*;
  * @version 1.0
  * @param <K> Generic Key
  * @param <V> Generic Value
+ * @complexity Space: O(n)
  */
 public class SepChainHashTable<K,V> extends HashTable<K,V> {
 
@@ -31,6 +32,9 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
        table = createTable(capacity);
     }
 
+    /**
+     * @complexity Time: O(n)
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private Set<Entry<K,V>>[] createTable(int capacity){
         Set<Entry<K,V>>[] aux;
@@ -43,6 +47,9 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
         return aux;
     }
 
+    /**
+     * @complexity best O(n), worstO(n^2)
+     */
     private void rehash() {
         Set<Entry<K,V>>[] oldTable = table;
 
@@ -59,6 +66,10 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
     }
 
     // Returns the hash value of the specified key.
+
+    /**
+     * @complexity Time: O(1)
+     */
     int hash( K key ){
         return Math.abs( key.hashCode() ) % table.length;
     }
@@ -70,6 +81,7 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
      * @param key whose associated value is to be returned
      * @return value of entry in the dictionary whose key is the specified key,
      * or null if the dictionary does not have an entry with that key
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public V get(K key) {
@@ -88,6 +100,7 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
      * @param value to be associated with the specified key
      * @return previous value associated with the key,
      * or null if the dictionary does not have an entry with that key
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public V put(K key, V value) {
@@ -115,6 +128,7 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
      * @param key whose entry is to be removed from the map
      * @return previous value associated with the key,
      * or null if the dictionary does not an entry with that key
+     * @complexity Time: best O(1), worst O(n)
      */
     @Override
     public V remove(K key) {
@@ -129,17 +143,24 @@ public class SepChainHashTable<K,V> extends HashTable<K,V> {
      * Returns an iterator of the entries in the dictionary.
      *
      * @return iterator of the entries in the dictionary
+     * @complexity Time: O(1)
      */
     @Override
     public Iterator<Entry<K, V>> iterator() {
         return new SepChainHTIterator<>(table);
     }
 
+    /**
+     * @complexity Time: O(n)
+     */
     void writeData(ObjectOutputStream oos)
             throws IOException {
         oos.writeInt(table.length);
     }
 
+    /**
+     * @complexity Time: O(n)
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     void readData(ObjectInputStream ios)
             throws IOException, ClassNotFoundException {

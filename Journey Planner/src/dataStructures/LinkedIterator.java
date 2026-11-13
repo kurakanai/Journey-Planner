@@ -7,7 +7,7 @@ import dataStructures.exceptions.NoSuchElementException;
  * @author AED  Team
  * @version 1.0
  * @param <E> Generic Element
- *
+ * @complexity Space: O(1)
  */
 class LinkedIterator<E>  implements Iterator<E> {
 
@@ -32,6 +32,7 @@ class LinkedIterator<E>  implements Iterator<E> {
 
     /**
      * Returns true iff the iteration has more elements
+     * @complexity Time: O(1)
      */
     public boolean hasNext() {
         return nextToReturn != null;
@@ -40,6 +41,7 @@ class LinkedIterator<E>  implements Iterator<E> {
     /**
      * Returns the next element in the iteration.
      * @throws NoSuchElementException - if !hasNext()
+     * @complexity Time: O(1)
      */
     public E next( ){
         if ( !this.hasNext() )
@@ -51,6 +53,7 @@ class LinkedIterator<E>  implements Iterator<E> {
 
     /**
      * Restart the iterator
+     * @complexity Time: O(1)
      */
     @Override
     public void rewind(){

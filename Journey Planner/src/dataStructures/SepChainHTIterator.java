@@ -8,6 +8,7 @@ import dataStructures.exceptions.NoSuchElementException;
  * @version 1.0
  * @param <K> Generic Key
  * @param <V> Generic Value
+ * @complexity Space: O(1)
  */
 
 class SepChainHTIterator<K,V> implements Iterator<Map.Entry<K,V>> {
@@ -27,6 +28,10 @@ class SepChainHTIterator<K,V> implements Iterator<Map.Entry<K,V>> {
     }
 
     // Moves forward until currentIt has a next element, or the table ends.
+
+    /**
+     * @complexity Time: O(n)
+     */
     private void advance() {
         while ((currentIt == null || !currentIt.hasNext()) && nextPos < table.length) {
             currentIt = table[nextPos].iterator();
@@ -37,6 +42,7 @@ class SepChainHTIterator<K,V> implements Iterator<Map.Entry<K,V>> {
     /**
      * Returns true if next would return an element
      * rather than throwing an exception.
+     * @complexity Time: O(1)
      */
     public boolean hasNext() {
         return currentIt != null && currentIt.hasNext();
@@ -45,6 +51,7 @@ class SepChainHTIterator<K,V> implements Iterator<Map.Entry<K,V>> {
     /**
      * Returns the next element in the iteration.
      * @throws NoSuchElementException - if call is made without verifying pre-condition
+     * @complexity Time: O(1)
      */
     public Map.Entry<K,V> next() throws NoSuchElementException {
         if (!hasNext())
@@ -57,6 +64,7 @@ class SepChainHTIterator<K,V> implements Iterator<Map.Entry<K,V>> {
     /**
      * Restarts the iteration.
      * After rewind, if the iteration is not empty, next will return the first element.
+     * @complexity Time: O(1)
      */
     public void rewind() {
         nextPos = 0;
