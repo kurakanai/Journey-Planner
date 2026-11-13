@@ -1,5 +1,4 @@
 /**
- * The Command enum, including all commands and their descriptions. Also includes a parser.
  * @author Dinis Pó - d.po@campus.fct.unl.pt - 70975
  * @author Afonso Martins - afma.martins@campus.fct.unl.pt - 74365
  * @version 1.0
