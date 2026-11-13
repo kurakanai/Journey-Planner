@@ -2,6 +2,8 @@
  * @author Dinis Pó - d.po@campus.fct.unl.pt - 70975
  * @author Afonso Martins - afma.martins@campus.fct.unl.pt - 74365
  * @version 1.0
+ * We used AI to help resolve some compilation problems, and on the implementation
+ * of some methods of the dataStructures
  */
 
 package journeyPlanerDB;
