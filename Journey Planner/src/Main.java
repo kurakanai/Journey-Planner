@@ -3,7 +3,7 @@
  * @author Afonso Martins - afma.martins@campus.fct.unl.pt - 74365
  * @version 1.0
  * We used AI to help resolve some compilation problems (@SuppressWarnings({"unchecked", "rawtypes"}))
- * and on the implementation of some methods of the dataStructures
+ * and on the implementation of some methods of the dataStructures, and to help understanding the junit Tests
  */
 
 import java.util.Scanner;

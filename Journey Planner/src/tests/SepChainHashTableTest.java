@@ -27,7 +27,7 @@ public class SepChainHashTableTest {
     }
 
     @Test
-    public void testUpdateExistingElementMaintainsSizeInvariant() {
+    public void testUpdateExistingElement() {
         map.put("London", 1);
         assertEquals(1, map.size());
 
@@ -51,7 +51,7 @@ public class SepChainHashTableTest {
     }
 
     @Test
-    public void testRemoveNonExistentElementMaintainsSizeInvariant() {
+    public void testRemoveNonExistentElement() {
         map.put("London", 1);
         assertEquals(1, map.size());
 
@@ -62,7 +62,7 @@ public class SepChainHashTableTest {
     }
 
     @Test
-    public void testInsertMultipleElementsForLoadFactorAndCollisions() {
+    public void testInsertMultipleElementsForCollisions() {
         for (int i = 0; i < 1000; i++) {
             map.put("Key" + i, i);
         }
