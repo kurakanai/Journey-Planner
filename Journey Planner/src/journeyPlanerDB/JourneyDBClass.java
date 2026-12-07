@@ -146,6 +146,12 @@ public class JourneyDBClass implements JourneyDB{
         return toReturn;
     }
 
+    @Override
+    public int getMinTransfers(Station origin, Station dest) throws UnreachableException, IncorrectOrderException {
+        checkOrder(origin, dest);
+        return 0;
+    }
+
     /**
      * Method to get the journey with the minimum stops between stations
      * @param origin station of origin

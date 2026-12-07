@@ -73,6 +73,10 @@ public interface JourneyDB extends Serializable{
             throws StationInvalidException, TimeInvalidException, TimeIntervalInvalidException,
             IncorrectOrderException, NoDirectJourneyAvailableException;
     /**
+     * Method for getting the minimum amount of transfers (int) to get from station origin to station dest.
+     */
+    int getMinTransfers(Station origin, Station dest) throws UnreachableException, IncorrectOrderException;
+    /**
      * Method for serializing the database.
      */
     void save();

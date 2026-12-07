@@ -218,7 +218,26 @@ public class Main {
      * @complexity Time: Todo
      */
     private static void minTransfersCmd(Scanner sc, JourneyDB database) {
-
+        try{
+            Station stationDep = database.getStation(sc.nextLine());
+            if(stationDep == null){
+                throw new StationInvalidException();
+            }
+            Station stationArr = database.getStation(sc.nextLine());
+            if(stationArr == null){
+                throw new StationInvalidException();
+            }
+            System.out.printf(TRANSFERS_MIN, database.getMinTransfers(stationDep, stationArr));
+        }
+        catch (UnreachableException e){
+            System.out.printf(DEST_UNREACHABLE);
+        }
+        catch (IncorrectOrderException e){
+            System.out.printf(ORDER_INVALID);
+        }
+        catch (StationInvalidException e){
+            System.out.printf(STATION_INVALID);
+        }
     }
 
     /**
