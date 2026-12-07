@@ -203,10 +203,22 @@ public class Main {
                 case REM_JOURNEY -> remJourneyCmd(sc, database);
                 case FIND_JOURNEY -> findJourneyCmd(sc, database);
                 case FIND_JOURNEY_MIN_STOPS -> findJourneyMinStopsCmd(sc, database);
+                case MIN_TRANSFERS -> minTransfersCmd(sc, database);
                 case HELP -> helpCmd();
                 case QUIT -> quitCmd(database);
             }
         } while (!cmd.equals(Command.QUIT));
+    }
+
+    /**
+     * Logic responsible for the minTransfers command.
+     * Returns the minimum amount of transfers necessary to get from one station to another.
+     * @param sc Main's scanner.
+     * @param database Database containing the stations.
+     * @complexity Time: Todo
+     */
+    private static void minTransfersCmd(Scanner sc, JourneyDB database) {
+
     }
 
     /**

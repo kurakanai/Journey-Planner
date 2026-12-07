@@ -16,6 +16,8 @@ public enum Command{
             "Finds the direct journey with the minimum number of stops."),
     REM_JOURNEY("removeJourney",
             "Removes the given journey from the transportation network."),
+    MIN_TRANSFERS("minTransfers",
+            "Determines the minimum number of transfers required to travel between two stations."),
     HELP("help",
             "Displays the list of available commands."),
     QUIT("quit",
