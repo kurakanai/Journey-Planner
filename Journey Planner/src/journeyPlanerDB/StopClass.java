@@ -6,6 +6,10 @@
 
 package journeyPlanerDB;
 
+import dataStructures.Iterator;
+import dataStructures.Set;
+import dataStructures.SetLinkedList;
+
 import java.io.Serial;
 
 /**
@@ -15,7 +19,6 @@ public class StopClass implements Stop{
 
     @Serial
     private static final long serialVersionUID = 1L;
-
     private Station station;
     private String arrTime;
     private String depTime;
@@ -59,4 +62,5 @@ public class StopClass implements Stop{
     public int getNum() {
         return num;
     }
+
 }

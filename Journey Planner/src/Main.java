@@ -6,6 +6,7 @@
  * and on the implementation of some methods of the dataStructures, and to help understanding the junit Tests
  */
 
+import java.util.Iterator;
 import java.util.Scanner;
 import journeyPlanerDB.*;
 import journeyPlanerDB.exceptions.*;

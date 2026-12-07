@@ -145,24 +145,65 @@ public class JourneyDBClass implements JourneyDB{
         }
         return toReturn;
     }
-
+    // Generated with Google Gemini
     @Override
-    public int getMinTransfers(Station origin, Station dest) throws UnreachableException, IncorrectOrderException {
+    public int getMinTransfers(Station origin, Station dest)
+            throws IncorrectOrderException, UnreachableException {
         checkOrder(origin, dest);
-        Iterator<Journey> allJourneys = journeys.values();
-        Set<Journey> eligibleStarters = new SetLinkedList<Journey>();
-        while(allJourneys.hasNext()){
-            Journey candidate = allJourneys.next();
-            if(candidate.containsStop(origin)){
-                eligibleStarters.put(candidate);
-                if(candidate.containsStop(dest)){
-                    return 0;
+        Set<Journey> visited = new SetLinkedList<>();
+        QueueInterface<JourneyNodeClass> queue = new QueueClass<>();
+
+        Iterator<Journey> starters = getJourneysFromStation(origin);
+        while (starters.hasNext()) {
+            Journey j = starters.next();
+            if (j.containsStop(dest)) {
+                return 0;
+            }
+            if (!visited.contains(j)) { // or check put/get depending on your Set API
+                visited.put(j);
+                queue.enqueue(new JourneyNodeClass(j, 0));
+            }
+        }
+
+        while (!queue.isEmpty()) {
+            JourneyNodeClass current = queue.dequeue();
+            Journey currJourney = current.journey;
+            int nextTransfers = current.transfers + 1;
+
+            Iterator<Station> allStations = stations.values();
+            while (allStations.hasNext()) {
+                Station s = allStations.next();
+                if (s.getPos() > origin.getPos() && s.getPos() <= dest.getPos()
+                        && currJourney.containsStop(s)) {
+
+                    Iterator<Journey> connecting = getJourneysFromStation(s);
+                    while (connecting.hasNext()) {
+                        Journey nextJourney = connecting.next();
+                        if (!visited.contains(nextJourney)) {
+                            if (nextJourney.containsStop(dest)) {
+                                return nextTransfers;
+                            }
+                            visited.put(nextJourney);
+                            queue.enqueue(new JourneyNodeClass(nextJourney, nextTransfers));
+                        }
+                    }
                 }
             }
         }
-        return 0;
+
+        throw new UnreachableException();
     }
-    private int getTransfers(int )
+    private Iterator<Journey> getJourneysFromStation(Station station){
+        Iterator<Journey> allJourneys = journeys.values();
+        Set<Journey> eligibleJourneys = new SetLinkedList<>();
+        while(allJourneys.hasNext()){
+            Journey candidate = allJourneys.next();
+            if(candidate.containsStop(station)){
+                eligibleJourneys.put(candidate);
+            }
+        }
+        return eligibleJourneys.iterator();
+    }
     /**
      * Method to get the journey with the minimum stops between stations
      * @param origin station of origin
