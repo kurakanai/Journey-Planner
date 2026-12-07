@@ -149,9 +149,20 @@ public class JourneyDBClass implements JourneyDB{
     @Override
     public int getMinTransfers(Station origin, Station dest) throws UnreachableException, IncorrectOrderException {
         checkOrder(origin, dest);
+        Iterator<Journey> allJourneys = journeys.values();
+        Set<Journey> eligibleStarters = new SetLinkedList<Journey>();
+        while(allJourneys.hasNext()){
+            Journey candidate = allJourneys.next();
+            if(candidate.containsStop(origin)){
+                eligibleStarters.put(candidate);
+                if(candidate.containsStop(dest)){
+                    return 0;
+                }
+            }
+        }
         return 0;
     }
-
+    private int getTransfers(int )
     /**
      * Method to get the journey with the minimum stops between stations
      * @param origin station of origin
